@@ -1,6 +1,11 @@
 # Streaming Guide - Remote Camera Access
 
-This setup allows you to run heavy computation (object detection + depth estimation) on one machine and stream the results to another machine over the network.
+This setup allows you to stream camera feeds to another machine over the network.
+
+## Two Options
+
+1. **Simple Camera Server** (`simple_camera_server.py`) - Just raw camera feed, no models, ultra fast
+2. **Full Perception Server** (`camera_server.py`) - Object detection + depth estimation (heavy computation)
 
 ## Architecture
 
@@ -27,6 +32,18 @@ pip install opencv-python requests numpy
 ```
 
 ### 2. Start the Server
+
+#### Option A: Simple Camera Feed (No Models - Recommended for just streaming)
+
+On the **server machine** (with camera):
+
+```bash
+# No virtual environment needed - just needs opencv and flask
+pip install opencv-python flask
+python simple_camera_server.py
+```
+
+#### Option B: Full Perception (Object Detection + Depth)
 
 On the **server machine** (with camera):
 
@@ -77,8 +94,13 @@ Replace `SERVER_IP` with:
 
 #### Option B: Python Client
 
-On the **client machine**:
+**For simple camera feed:**
+```bash
+pip install opencv-python requests numpy
+python simple_camera_client.py --server http://SERVER_IP:5000
+```
 
+**For full perception stream:**
 ```bash
 python camera_client.py --server http://SERVER_IP:5000
 ```
