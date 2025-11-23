@@ -188,12 +188,38 @@ Models are downloaded automatically:
 - Use `DPT_Large` for better accuracy
 - Consider stereo camera setup for better depth
 
+## Streaming to Remote Machine
+
+If you want to run heavy computation on one machine and view results on another:
+
+### Quick Start
+
+**On server machine (with camera):**
+```bash
+source venv/bin/activate
+pip install flask requests  # If not already installed
+python camera_server.py
+```
+
+**On client machine (your viewing machine):**
+```bash
+# Option 1: Open in web browser
+# http://SERVER_IP:5000
+
+# Option 2: Use Python client
+pip install opencv-python requests numpy
+python camera_client.py --server http://SERVER_IP:5000
+```
+
+See `STREAMING_GUIDE.md` for detailed instructions.
+
 ## Next Steps
 
 1. **Calibration**: Add camera calibration for metric depth
 2. **SLAM Integration**: Combine with visual SLAM (ORB-SLAM, RTAB-Map)
 3. **Path Planning**: Integrate with path planning algorithms
 4. **ROS Integration**: Create ROS nodes for robot integration
+5. **Streaming**: Use `camera_server.py` for remote viewing
 
 ## License
 
